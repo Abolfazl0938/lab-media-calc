@@ -7,3 +7,33 @@ venv/
 dist/
 build/
 *.spec
+ai_module/
+# Byte-compiled / optimized / cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Flet temporary build and cache files
+.flet/
+
+# AI / Heavy Model files & folder
+ai_module/
+*.pt
+*.pth
+*.onnx
+*.weights
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# System and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Temp & log files
+*.log
+nul

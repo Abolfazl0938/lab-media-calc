@@ -5,6 +5,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 from process_tab import build_process_tab
+from colony_ai_tab import build_colony_ai_tab
 import flet as ft
 
 DATA_FILE = Path(__file__).resolve().parent / "media_data.json"
@@ -218,6 +219,7 @@ def show_number(number):
 
 
 def main(page: ft.Page):
+    colony_ai_view = build_colony_ai_tab(page)
     process_view = build_process_tab(page)
     page.title = "دستیار آزمایشگاه کشت | Lab Assistant"
     page.theme_mode = ft.ThemeMode.LIGHT
@@ -1624,6 +1626,7 @@ def main(page: ft.Page):
         notebook_view.visible = idx == 1
         inventory_view.visible = idx == 2
         process_view.visible = idx == 3
+        colony_ai_view.visible = idx == 4  # ← اضافه شد
         add_btn.visible = idx == 0
         if idx == 2:
             update_notifications_and_views()
@@ -1653,6 +1656,11 @@ def main(page: ft.Page):
                 selected_icon=ft.Icons.TIMER,
                 label="روند کار",
             ),
+            ft.NavigationBarDestination(  # ← این قسمت اضافه شد
+                icon=ft.Icons.AUTO_AWESOME_OUTLINED,
+                selected_icon=ft.Icons.AUTO_AWESOME,
+                label="هوش مصنوعی",
+            ),
         ],
     )
 
@@ -1681,6 +1689,7 @@ def main(page: ft.Page):
                     notebook_view,
                     inventory_view,
                     process_view,
+                    colony_ai_view,  # ← اینجا اضافه شد
                     ft.Container(height=10),
                     ft.Row(
                         controls=[
